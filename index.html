@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ohio News and Weather Automated Graphics</title>
+  <style>
+    /* Password overlay and locked state styles */
+    body.locked > :not(#passwordOverlay) {
+      filter: blur(5px);
+    }
+    #passwordOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    #passwordModal {
+      background: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      text-align: center;
+      max-width: 300px;
+      width: 80%;
+    }
+    #passwordModal input {
+      padding: 10px;
+      font-size: 16px;
+      width: 90%;
+      margin-bottom: 10px;
+    }
+    #passwordModal button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    
+    /* Body with a customizable background image */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: url('background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+    }
+    
+    /* Customizable Header Style */
+    h1 {
+      text-align: center;
+      background: var(--header-background, rgba(0, 0, 0, 0.5));
+      border: var(--header-border, 2px solid #fff);
+      font-family: var(--header-font-family, 'Arial', sans-serif);
+      font-size: var(--header-font-size, 36px);
+      color: var(--header-color, #FFFF00);
+      text-shadow: var(--header-text-glow, 0 0 10px rgba(0, 0, 0, 0.8));
+      padding: 10px;
+      margin: 0 auto 20px auto;
+    }
+    
+    /* 4 columns grid (4x5 for up to 20 items) */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    /* Base styles for each page box */
+    .page-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      transition: background 0.3s, box-shadow 0.3s;
+      background: var(--box-background, #fff);
+      border: var(--box-border, 1px solid #ddd);
+      border-radius: var(--box-border-radius, 5px);
+      font-family: var(--box-font-family, Arial, sans-serif);
+      font-size: var(--box-font-size, 16px);
+      color: var(--box-color, #333);
+      box-shadow: var(--box-glow, none);
+      text-shadow: var(--box-text-glow, 0 0 5px rgba(255,255,255,0.8));
+    }
+    
+    /* Hover state for each page box */
+    .page-box:hover {
+      background: var(--box-hover-background, #eaeaea);
+      box-shadow: var(--box-hover-glow, 0 0 8px rgba(0, 0, 0, 0.2));
+    }
+    
+    /* Disabled boxes (when no link is provided) */
+    .disabled {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body class="locked">
+  <h1>PHILLIPS FAMILY BUDGET</h1>
+  
+  <div class="gallery">
+    <!-- Page Box 1 (Active) -->
+    <a href="https://phillipsbudget.github.io/tyler-august/" class="page-box" style="--box-background: #0000FF; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 10px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      TYLER AUGUST 2025
+    </a>
+    <!-- Page Box 2 (Active) -->
+    <a href="https://phillipsbudget.github.io/tyler-september/" class="page-box" style="--box-background: #0000FF; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 10px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      TYLER SEPTEMBER 2025
+    </a>
+    <!-- Page Box 3 (Active) -->
+    <a href="https://phillipsbudget.github.io/tyler-october/" class="page-box" style="--box-background: #0000FF; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 10px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      TYLER OCTOBER 2025
+    </a>
+    <!-- Page Box 4 (Active) -->
+    <a href="https://phillipsbudget.github.io/tyler-november/" class="page-box" style="--box-background: #0000FF; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 10px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      TYLER NOVEMBER 2025
+    </a>
+    <!-- Page Box 5 (Active) -->
+    <a href="https://phillipsbudget.github.io/tyler-december/" class="page-box" style="--box-background: #0000FF; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 10px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      TYLER DECEMBER 2025
+    </a>
+    <!-- Page Box 6 (Active) -->
+    <a href="https://phillipsbudget.github.io/nattalie-august/" class="page-box" style="--box-background: #800080; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 5px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      NATTALIE AUGUST 2025
+    </a>
+    <!-- Page Box 7 (Active) -->
+    <a href="https://phillipsbudget.github.io/nattalie-september/" class="page-box" style="--box-background: #800080; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 5px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      NATTALIE SEPTEMBER 2025
+    </a>
+    <!-- Page Box 8 (Active) -->
+    <a href="https://phillipsbudget.github.io/nattalie-october/" class="page-box" style="--box-background: #800080; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 5px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      NATTALIE OCTOBER 2025
+    </a>
+    <!-- Page Box 9 (Active) -->
+    <a href="https://phillipsbudget.github.io/nattalie-november/" class="page-box" style="--box-background: #800080; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 5px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      NATTALIE NOVEMBER 2025
+    </a>
+    <!-- Page Box 10 (Active) -->
+    <a href="https://phillipsbudget.github.io/nattalie-december/" class="page-box" style="--box-background: #800080; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 5px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      NATTALIE DECEMBER 2025
+    </a>
+    <!-- Page Box 11 (Active) -->
+    <a href="https://phillipsbudget.github.io/couple-august/" class="page-box" style="--box-background: #FF007F; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 5px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      COUPLE AUGUST 2025
+    </a>
+    <!-- Page Box 12 (Active) -->
+    <a href="https://phillipsbudget.github.io/couple-september/" class="page-box" style="--box-background: #FF007F; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 5px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      COUPLE SEPTEMBER 2025
+    </a>
+    <!-- Page Box 13 (Active) -->
+    <a href="https://phillipsbudget.github.io/couple-october/" class="page-box" style="--box-background: #FF007F; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 5px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      COUPLE OCTOBER 2025
+    </a>
+    <!-- Page Box 14 (Active) -->
+    <a href="https://phillipsbudget.github.io/couple-november/" class="page-box" style="--box-background: #FF007F; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 5px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      COUPLE NOVEMBER 2025
+    </a>
+    <!-- Page Box 15 (Active) -->
+    <a href="https://phillipsbudget.github.io/couple-december/" class="page-box" style="--box-background: #FF007F; --box-border: 2px solid #000; --box-font-family: 'Overpass Black', sans-serif; --box-font-size: 16px; --box-color: #FFF; --box-glow: 0 0 5px rgba(0,0,0,1); --box-text-glow: 0 0 5px rgba(0,0,0,1); --box-hover-background: #000; --box-hover-glow: 0 0 10px rgba(119,119,119,0.4);">
+      COUPLE DECEMBER 2025
+    </a>
+    <!-- Page Box 16 (Inactive) -->
+    <a href="" class="page-box disabled" style="--box-background: #fff; --box-border: 2px dashed #999; --box-font-family: 'Courier New', monospace; --box-font-size: 16px; --box-color: #666;">
+      Page 16 (Inactive)
+    </a>
+    <!-- Page Box 17 (Inactive) -->
+    <a href="" class="page-box disabled" style="--box-background: #fff; --box-border: 2px dashed #999; --box-font-family: 'Courier New', monospace; --box-font-size: 16px; --box-color: #666;">
+      Page 17 (Inactive)
+    </a>
+    <!-- Page Box 18 (Inactive) -->
+    <a href="" class="page-box disabled" style="--box-background: #fff; --box-border: 2px dashed #999; --box-font-family: 'Courier New', monospace; --box-font-size: 16px; --box-color: #666;">
+      Page 18 (Inactive)
+    </a>
+    <!-- Page Box 19 (Inactive) -->
+    <a href="" class="page-box disabled" style="--box-background: #fff; --box-border: 2px dashed #999; --box-font-family: 'Courier New', monospace; --box-font-size: 16px; --box-color: #666;">
+      Page 19 (Inactive)
+    </a>
+    <!-- Page Box 20 (Inactive) -->
+    <a href="" class="page-box disabled" style="--box-background: #fff; --box-border: 2px dashed #999; --box-font-family: 'Courier New', monospace; --box-font-size: 16px; --box-color: #666;">
+      Page 20 (Inactive)
+    </a>
+    <!-- Page Box 21 (Inactive) -->
+    <a href="" class="page-box disabled" style="--box-background: #fff; --box-border: 2px dashed #999; --box-font-family: 'Courier New', monospace; --box-font-size: 16px; --box-color: #666;">
+      Page 21 (Inactive)
+    </a>
+    <!-- Page Box 22 (Inactive) -->
+    <a href="" class="page-box disabled" style="--box-background: #fff; --box-border: 2px dashed #999; --box-font-family: 'Courier New', monospace; --box-font-size: 16px; --box-color: #666;">
+      Page 22 (Inactive)
+    </a>
+    <!-- Page Box 23 (Inactive) -->
+    <a href="" class="page-box disabled" style="--box-background: #fff; --box-border: 2px dashed #999; --box-font-family: 'Courier New', monospace; --box-font-size: 16px; --box-color: #666;">
+      Page 23 (Inactive)
+    </a>
+    <!-- Page Box 24 (Inactive) -->
+    <a href="" class="page-box disabled" style="--box-background: #fff; --box-border: 2px dashed #999; --box-font-family: 'Courier New', monospace; --box-font-size: 16px; --box-color: #666;">
+      Page 24 (Inactive)
+    </a>
+  </div>
+  
+  <!-- Password Overlay -->
+  <div id="passwordOverlay">
+    <div id="passwordModal">
+      <p>Please enter the password:</p>
+      <input type="password" id="passwordInput" placeholder="Password">
+      <button id="passwordSubmit">Submit</button>
+    </div>
+  </div>
+  
+  <script>
+    // Simple password check
+    document.getElementById('passwordSubmit').addEventListener('click', function() {
+      const pass = document.getElementById('passwordInput').value;
+      if (pass === 'GAMusic@3') {
+        document.body.classList.remove('locked');
+        document.getElementById('passwordOverlay').style.display = 'none';
+      } else {
+        alert('Incorrect password. Please try again.');
+        document.getElementById('passwordInput').value = '';
+      }
+    });
+  </script>
+  
+  <script>
+    // Log all page-box texts in DOM order on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const boxes = Array.from(document.querySelectorAll('.gallery .page-box'));
+      console.group('PHILLIPS FAMILY BUDGET – Page List');
+      boxes.forEach((box, i) => {
+        console.log(`${i + 1}. ${box.textContent.trim()}`);
+      });
+      console.groupEnd();
+    });
+  </script>
+</body>
+</html>
